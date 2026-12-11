@@ -1,461 +1,789 @@
-/* notification.css - Merged and Updated Styles */
+/* FirstLend Loan Notifications
+   Emerald, gold and ivory styling aligned with the approved Customer page.
+   Keep notification.html IDs/classes and notification.js unchanged. */
 
-/* General Body and Container Styling */
-body {
-    background: linear-gradient(to right, #2c3e50, #27ae60); /* Background from your original notification.css */
-    font-family: 'Inter', sans-serif; /* Prefer Inter font, ensure it's imported or available */
-    margin: 0;
-    padding: 0;
-    display: flex; /* Flex to accommodate sidebar */
-    min-height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+    --fl-emerald: #08784f;
+    --fl-green: #079b70;
+    --fl-mint: #08b77c;
+    --fl-gold: #e9b83f;
+    --fl-gold-light: #f8df8a;
+    --fl-ink: #17221d;
+    --fl-ink-soft: #263b30;
+    --fl-glass: rgba(3, 69, 47, .5);
+    --fl-glass-border: rgba(248, 223, 138, .26);
+    --fl-text-soft: rgba(255, 255, 255, .72);
+    --fl-ivory: rgba(255, 249, 233, .97);
+    --fl-wm-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Cg font-family='Arial,Helvetica,sans-serif' font-weight='700' fill='%23ffffff' fill-opacity='.09'%3E%3Ctext x='24' y='96' font-size='40' transform='rotate(-18 24 96)'%3EFirstLend%3C/text%3E%3Ctext x='236' y='214' font-size='26' transform='rotate(-18 236 214)'%3EFirst Lend%3C/text%3E%3Ctext x='36' y='272' font-size='18' transform='rotate(-18 36 272)'%3Efirstlend%3C/text%3E%3Ctext x='250' y='70' font-size='20' transform='rotate(-18 250 70)'%3EFIRST LEND%3C/text%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Custom Alert Styling */
-#customAlertContainer {
+/* Loading splash */
+.rolling-load {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    pointer-events: none; /* Allows clicks through the container */
-}
-
-.custom-alert {
-    padding: 12px 25px;
-    margin-top: 20px;
-    border-radius: 8px;
-    color: #fff;
-    font-weight: bold;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    opacity: 0.95;
-    transition: opacity 0.3s ease-in-out;
-    pointer-events: auto; /* Allows clicks on the alert itself */
-    max-width: 90%;
-    box-sizing: border-box;
-}
-
-.custom-alert-info { background-color: #2196F3; } /* Blue */
-.custom-alert-success { background-color: #4CAF50; } /* Green */
-.custom-alert-warning { background-color: #ff9800; } /* Orange */
-.custom-alert-error { background-color: #f44336; } /* Red */
-
-/* Loading Overlay and Spinner Styling */
-#loadingOverlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(20, 33, 61, 0.7); /* Slightly less opaque overlay */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1001; /* Above alerts */
-    transition: opacity 0.3s ease-in-out;
-    pointer-events: none; /* Ensure it doesn't block clicks when hidden */
-    opacity: 0; /* Start hidden, controlled by JS */
-}
-
-#loadingOverlay.visible {
-    opacity: 1; /* Make visible when JS adds 'visible' class */
-    pointer-events: auto; /* Block clicks when visible */
-}
-
-
-.spinner {
-    border: 6px solid rgba(255, 255, 255, 0.2); /* Thinner, lighter spinner base */
-    border-top: 6px solid #FCA311; /* Orange from your theme for dynamic part */
-    border-radius: 50%;
-    width: 50px; /* Slightly smaller spinner */
-    height: 50px;
-    animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite; /* More professional easing */
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* Sidebar Styling - matches the pattern used on dashboard/customer/loan/payment pages */
-.sidebar {
-    width: 250px;
-    height: 100vh; /* Full height */
-    background: rgba(0, 0, 0, 0.8); /* Dark background */
-    padding: 15px;
-    position: fixed; /* Fixed position for sidebar */
-    top: 0;
-    left: 0;
+    inset: 0;
+    z-index: 9999;
     display: flex;
     flex-direction: column;
-    border-radius: 0 10px 10px 0; /* Rounded right corners */
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-    z-index: 1001;
-    box-sizing: border-box;
-    overflow-y: auto;
-}
-
-.logo-title {
-    display: flex; /* Use flex to align logo and title */
     align-items: center;
-    justify-content: center; /* Center content in sidebar */
-    margin-bottom: 30px;
+    justify-content: center;
+    pointer-events: none;
+    color: var(--fl-gold-light);
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 15px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(9, 151, 104, .45), transparent 55%),
+        linear-gradient(135deg, #023d2d 0%, #07583e 48%, #012f25 100%);
+    animation: rollOut .6s ease-out forwards;
+    animation-delay: .8s;
 }
-
-.logo {
-    width: 60px; /* Slightly smaller logo for better fit */
+.rolling-load p { margin: 0; }
+.rolling-load-spinner {
+    width: 60px;
     height: 60px;
-    margin-right: 15px;
+    margin-bottom: 20px;
+    border: 4px solid rgba(248, 223, 138, .2);
+    border-top-color: var(--fl-gold);
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 22px rgba(233, 184, 63, .35);
+    animation: spin 1s linear infinite;
+}
+@keyframes rollOut {
+    to { transform: translateY(-100vh) rotate(-15deg); opacity: 0; }
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
+/* Page background and decoration */
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #fff;
+    background:
+        var(--fl-wm-light) 0 0 / 420px 300px repeat,
+        radial-gradient(ellipse at 12% 100%, rgba(233, 184, 63, .20), transparent 32%),
+        radial-gradient(ellipse at 88% 0%, rgba(7, 155, 112, .26), transparent 36%),
+        linear-gradient(135deg, #023d2d 0%, #07583e 48%, #012f25 100%);
+    background-attachment: fixed;
+}
+body::before, body::after {
+    position: fixed;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    border: 1px solid rgba(248, 223, 138, .22);
+    border-radius: 50%;
+}
+body::before {
+    width: 600px; height: 600px;
+    top: -390px; right: -150px;
+    box-shadow: 0 0 0 34px rgba(248,223,138,.03), 0 0 0 78px rgba(248,223,138,.02);
+    animation: fl-drift 20s ease-in-out infinite alternate;
+}
+body::after {
+    width: 420px; height: 420px;
+    bottom: -300px; left: -150px;
+    box-shadow: 0 0 0 30px rgba(248,223,138,.04), 0 0 0 70px rgba(248,223,138,.02);
+    animation: fl-drift 24s ease-in-out infinite alternate-reverse;
+}
+* { scrollbar-width: thin; scrollbar-color: rgba(233,184,63,.5) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: rgba(233,184,63,.5) padding-box;
+}
+
+/* Floating glass sidebar */
+.sidebar {
+    position: fixed;
+    top: 14px; left: 14px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 244px;
+    height: calc(100vh - 28px);
+    padding: 18px 14px;
+    overflow-y: auto;
+    border: 1px solid var(--fl-glass-border);
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(9,151,104,.35), transparent 55%),
+        rgba(2,47,35,.62);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0,25,17,.35);
+}
+.logo-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(248,223,138,.18);
+}
+.logo {
+    width: 50px; height: 50px;
+    flex-shrink: 0;
+    margin: 0;
+    border: 2px solid rgba(248,223,138,.75);
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(233,184,63,.4), 0 6px 14px rgba(0,0,0,.3);
+    animation: fl-logo-spin 8s linear infinite;
+}
 .sidebar h2 {
     margin: 0;
-    font-size: 1.5em;
-    font-weight: bold;
+    color: var(--fl-gold-light);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: .14em;
     text-align: center;
-    color: #27ae60; /* Brand color */
 }
-
-.menu {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    flex-grow: 1;
-}
-
-.menu li {
-    margin: 15px 0;
-}
-
+.menu { margin: 0; padding: 0; list-style: none; }
+.menu li { margin: 4px 0; }
 .menu a {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: rgba(255,255,255,.86);
+    font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 8px; /* More rounded links */
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
-
 .menu a:hover {
-    background: #27ae60;
-    color: #14213D; /* Darker text on hover for contrast */
+    color: #fff;
+    background: rgba(8,183,124,.22);
+    transform: translateX(3px);
 }
-
-.menu li.active a {
-    background-color: #FCA311; /* Orange for active link */
-    color: #14213D; /* Dark text on orange */
-    font-weight: bold;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+.menu li.active a,
+.menu a.active,
+.menu a[href="notification.html"] {
+    color: #fff;
+    background: linear-gradient(105deg, rgba(7,157,104,.75), rgba(8,120,79,.55));
+    box-shadow: inset 3px 0 0 var(--fl-gold), 0 8px 18px rgba(0,60,40,.25);
 }
-
-/* Mobile menu toggle button (hidden on desktop) */
+.menu a#logout:hover { background: rgba(242,90,70,.25); }
 .menu-toggle {
     display: none;
     position: fixed;
-    top: 12px;
-    left: 12px;
+    top: 12px; left: 12px;
     z-index: 1002;
-    width: 44px;
-    height: 44px;
+    width: 44px; height: 44px;
+    border: 1px solid var(--fl-glass-border);
+    border-radius: 12px;
+    background: rgba(2,47,35,.88);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--fl-gold-light);
     font-size: 22px;
     line-height: 1;
-    background: rgba(0, 0, 0, 0.9);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
     cursor: pointer;
 }
-
-/* Overlay behind sidebar when open on mobile */
 .sidebar-overlay {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    inset: 0;
     z-index: 1000;
+    background: rgba(1,30,22,.6);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
 }
+.sidebar-overlay.visible { display: block; }
 
-.sidebar-overlay.visible {
-    display: block;
-}
-
-/* Main Content Styling */
+/* Main content and notifications page heading */
 .container {
-    flex-grow: 1; /* Allow content to take remaining space */
-    margin-left: 270px; /* Offset for fixed sidebar */
-    padding: 30px; /* Increased padding */
-    background-color: #ecf0f1; /* Light grey background for content, contrasting with body gradient */
     box-sizing: border-box;
     min-width: 0;
+    margin-left: 280px;
+    padding: 22px 28px 40px 14px;
 }
-
-/* Section Specific Styles (common for forms/tables) */
 #notificationsManagement {
     max-width: 1200px;
     margin: 0 auto;
-    background: white;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Softer main shadow */
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
-
-h2 {
-    color: #14213D; /* Dark color for main headings */
-    text-align: center;
-    margin-bottom: 25px; /* Slightly reduced margin */
-    font-size: 2em; /* Slightly smaller font size */
-    border-bottom: 1px solid #e0e0e0; /* Lighter border */
+#notificationsManagement > h2 {
+    position: relative;
+    display: inline-block;
+    margin: 6px 0 22px;
     padding-bottom: 10px;
-    font-weight: 600; /* Medium bold */
+    color: var(--fl-gold-light);
+    font-size: clamp(23px, 2.4vw, 30px);
+    font-weight: 600;
+    letter-spacing: -.5px;
+}
+#notificationsManagement > h2::after {
+    position: absolute;
+    content: "";
+    left: 0; bottom: 0;
+    width: 100%; height: 3px;
+    border-radius: 999px;
+    background:
+        linear-gradient(90deg, transparent 0%, #fff1a8 35%, #f2b92f 55%, transparent 100%) -60% 0 / 45% 100% no-repeat,
+        rgba(248,223,138,.22);
+    animation: fl-underline-load 2.8s cubic-bezier(.65,0,.35,1) infinite;
 }
 
-h3 {
-    color: #14213D; /* Dark color for subheadings */
-    margin-top: 0;
-    margin-bottom: 18px; /* Slightly reduced margin */
-    font-size: 1.4em; /* Further reduced for softer, less bold appearance */
-    text-align: center;
-    font-weight: 600; /* Medium bold */
-}
-
-/* Card and Section Styling */
-.form-section, .table-section {
-    background-color: #ffffff;
-    padding: 20px; /* Slightly reduced padding */
-    border-radius: 10px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06); /* Softer shadow */
-    margin-top: 20px;
-}
-
-.card {
-    border: 1px solid #f0f0f0; /* Lighter border */
-    border-radius: 8px;
-    padding: 18px; /* Slightly reduced padding */
-    margin-bottom: 18px; /* Slightly reduced margin */
-    background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03); /* Much softer shadow */
-}
-
-/* Form Styling */
-.form-group {
-    margin-bottom: 15px;
+/* Notification page controls */
+.button-group {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 0 0 22px;
 }
+.action-button, .submit-button, .cancel-button, .settlement-button {
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.action-button {
+    padding: 11px 22px;
+    background: linear-gradient(105deg,#079d68 0%,#08784f 58%,#045c3d 100%);
+    color: #fff;
+    font-size: 14px;
+    box-shadow: 0 8px 18px rgba(0,40,28,.25);
+}
+.action-button:hover {
+    background: var(--fl-gold);
+    color: #023b2d;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(0,40,28,.3);
+}
+.submit-button {
+    padding: 11px 22px;
+    background: linear-gradient(105deg,#079d68,#08784f);
+    color: #fff;
+    font-size: 14px;
+    box-shadow: 0 8px 18px rgba(0,40,28,.2);
+}
+.submit-button:hover {
+    background: var(--fl-gold);
+    color: #023b2d;
+    transform: translateY(-2px);
+}
+.cancel-button {
+    padding: 11px 22px;
+    border: 1px solid rgba(8,120,79,.35);
+    background: rgba(8,120,79,.08);
+    color: var(--fl-emerald);
+    font-size: 14px;
+}
+.cancel-button:hover { background: rgba(8,120,79,.16); transform: translateY(-2px); }
+.go-back-button { margin-top: 18px; }
 
+/* Glass form and table panels */
+.form-section, .table-section, .card {
+    box-sizing: border-box;
+    padding: 22px 24px;
+    border: 1px solid var(--fl-glass-border);
+    border-radius: 20px;
+    background: var(--fl-glass);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 14px 36px rgba(0,25,17,.25);
+}
+.form-section, .table-section { margin-top: 20px; }
+.form-section h3, .table-section h3 {
+    margin: 0 0 18px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.2px;
+}
+#logPaymentForm h3 { text-align: left; font-size: 18px; }
+
+/* Payment form fields */
+#paymentForm { display: flex; flex-direction: column; width: 100%; }
+.form-group { display: flex; flex-direction: column; min-width: 0; margin-bottom: 15px; }
 .form-group label {
     display: block;
-    margin-bottom: 8px;
-    font-weight: 600; /* Slightly less bold */
-    color: #495057; /* Slightly softer color */
-    font-size: 0.95em;
+    margin: 10px 0 0;
+    color: rgba(255,255,255,.88);
+    font-size: 13.5px;
+    font-weight: 600;
 }
-
-.form-group input[type="date"] {
-    width: calc(100% - 20px); /* Account for padding */
-    padding: 10px;
-    border: 1px solid #e9ecef; /* Lighter border */
-    border-radius: 5px;
-    font-size: 1em;
+.form-group input, .form-group select {
     box-sizing: border-box;
-    background-color: #ffffff; /* White background for inputs */
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.form-group input[type="date"]:focus {
-    border-color: #FCA311; /* Orange focus color */
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    border: 1px solid rgba(248,223,138,.3);
+    border-radius: 12px;
     outline: none;
-    box-shadow: 0 0 0 0.2rem rgba(252, 163, 17, 0.2); /* Softer glow */
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
-
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--fl-gold);
+    background: rgba(255,255,255,.16);
+    box-shadow: 0 0 0 4px rgba(233,184,63,.15);
+}
+.form-group select option { background: var(--fl-ivory); color: var(--fl-ink); }
+.form-group input[readonly] { background: rgba(255,255,255,.16); color: rgba(255,255,255,.7); }
 .form-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 20px; /* Slightly reduced margin */
-}
-
-.submit-button, .cancel-button {
-    padding: 9px 18px; /* Slightly smaller padding */
-    border: none;
-    border-radius: 6px; /* Slightly less rounded buttons */
-    cursor: pointer;
-    font-size: 0.95em; /* Slightly smaller font */
-    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); /* Softer button shadow */
-}
-
-.submit-button {
-    background-color: #27ae60; /* Brand green */
-    color: white;
-}
-
-.submit-button:hover {
-    background-color: #219653; /* Darker shade of brand green */
-    transform: translateY(-1px);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.cancel-button {
-    background-color: #e74c3c; /* Brand red */
-    color: white;
-}
-
-.cancel-button:hover {
-    background-color: #cc392c; /* Darker shade of brand red */
-    transform: translateY(-1px);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* Table Styling */
-#loanNotificationsTable {
-    width: 100%;
-    min-width: 680px; /* keeps columns readable (now 6 cols incl. Type); scrolls under .table-container on mobile */
-    border-collapse: collapse;
     margin-top: 20px;
-    background: white;
-    border-radius: 10px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(248,223,138,.18);
+}
+
+/* Payment plan and settlement panels */
+.payment-plan-section {
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px solid rgba(248,223,138,.24);
+    border-left: 3px solid var(--fl-gold);
+    border-radius: 16px;
+    background: rgba(1,48,35,.38);
+}
+.payment-plan-section h4 {
+    margin: 0 0 14px;
+    color: var(--fl-gold-light);
+    font-size: 16px;
+    font-weight: 600;
+}
+.settlement-panel {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid rgba(248,223,138,.28);
+    border-left: 4px solid var(--fl-gold);
+    border-radius: 16px;
+    background: rgba(1,48,35,.42);
+}
+.settlement-panel h4 { margin: 0 0 10px; color: var(--fl-gold-light); }
+.settlement-description { color: var(--fl-text-soft); line-height: 1.65; font-size: 13px; }
+.settlement-amount {
+    margin: 15px 0;
+    padding: 15px;
+    border: 1px solid rgba(248,223,138,.25);
+    border-radius: 12px;
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.8);
+}
+.settlement-amount strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--fl-gold-light);
+    font-size: 1.5rem;
+}
+.settlement-amount small { color: var(--fl-text-soft); }
+.settlement-button {
+    padding: 11px 18px;
+    background: linear-gradient(105deg,#079d68,#08784f);
+    color: #fff;
+}
+.settlement-button:hover { background: var(--fl-gold); color: #023b2d; }
+.settlement-button:disabled { opacity: .6; cursor: not-allowed; }
+.settlement-result {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid rgba(117,228,183,.3);
+    border-radius: 12px;
+    background: rgba(8,120,79,.22);
+    color: #c7f5df;
+}
+.settlement-result p { margin: 6px 0; }
+.settlement-status { color: var(--fl-gold-light); font-weight: 600; }
+
+/* Table wrappers and customer-page table treatment */
+.table-container {
+    width: 100%;
+    margin: 18px 0;
+    overflow-x: auto;
+    border: 1px solid rgba(248,223,138,.2);
+    border-radius: 14px;
+    -webkit-overflow-scrolling: touch;
+}
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0;
     overflow: hidden;
-    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.08); /* Softer table shadow */
+    background: rgba(3,56,40,.55);
+    color: rgba(255,255,255,.92);
+    font-family: inherit;
 }
-
-#loanNotificationsTable th, #loanNotificationsTable td {
-    padding: 11px 14px; /* Slightly reduced padding */
+th {
+    position: static;
+    padding: 14px 18px;
+    background: linear-gradient(105deg,rgba(7,157,104,.9),rgba(8,120,79,.85));
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
     text-align: left;
-    border-bottom: 1px solid #f0f0f0; /* Very light border */
-}
-
-#loanNotificationsTable th {
-    background: #14213D;
-    color: white;
-    font-weight: 600; /* Medium bold */
     text-transform: uppercase;
-    font-size: 0.85em; /* Slightly smaller font */
+    white-space: nowrap;
 }
-
-#loanNotificationsTable tr:nth-child(even) {
-    background: #fafafa; /* Lighter stripe */
+td {
+    position: relative;
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    color: rgba(255,255,255,.92);
+    font-size: 13px;
+    text-align: left;
+    vertical-align: middle;
 }
+tbody tr:nth-child(even) td { background: rgba(255,255,255,.04); }
+tbody tr:hover td { background: rgba(255,255,255,.1); }
+tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--fl-gold); }
+tbody tr:last-child td { border-bottom: 0; }
+td[colspan] { color: var(--fl-text-soft); text-align: center; }
 
-#loanNotificationsTable tr:hover {
-    background: rgba(20, 33, 61, 0.05); /* Even softer hover effect */
+/* Payment review actions */
+td button {
+    padding: 8px 14px;
+    margin: 2px 5px 2px 0;
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 180ms ease, filter 180ms ease;
 }
+td button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+td button.acceptPayment { background: linear-gradient(105deg,#079d68,#08784f); color: #fff; }
+td button.declinePayment { background: linear-gradient(105deg,#d95b4d,#b9362b); color: #fff; }
 
-/* Specific styling for paid rows */
-.paid-installment {
-    background-color: #f0fff0; /* Very light green for paid rows */
-    opacity: 0.8;
-    font-style: italic;
-    color: #555; /* Slightly darker grey for readability */
+/* Search, loan ID tags and pagination */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
 }
-
-/* Pagination Styling (if added later) */
+.search-bar input[type="text"] {
+    flex: 1 1 260px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border: 1px solid rgba(248,223,138,.3);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+}
+.search-bar input::placeholder { color: rgba(255,255,255,.55); }
+.search-bar input:focus {
+    border-color: var(--fl-gold);
+    box-shadow: 0 0 0 4px rgba(233,184,63,.15);
+}
+.search-bar button { flex-shrink: 0; }
+.loan-id-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.loan-id-list li {
+    padding: 4px 8px;
+    border: 1px solid rgba(248,223,138,.22);
+    border-radius: 8px;
+    background: rgba(255,255,255,.08);
+    color: var(--fl-gold-light);
+    font-size: 12px;
+    white-space: nowrap;
+}
 .pagination-controls {
     display: flex;
-    justify-content: center;
-    margin-top: 25px; /* Slightly reduced margin */
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
 }
-
 .pagination-button {
-    padding: 8px 14px; /* Slightly smaller padding */
-    margin: 4px; /* Slightly smaller margin */
-    border: 1px solid #e0e0e0; /* Lighter border */
-    border-radius: 5px;
-    background-color: #ffffff; /* White button background */
+    min-width: 38px;
+    padding: 8px 14px;
+    border: 1px solid rgba(248,223,138,.3);
+    border-radius: 10px;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
     cursor: pointer;
-    font-size: 0.9em;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.pagination-button:hover:not(:disabled) { background: var(--fl-gold); color: #023b2d; }
+.pagination-button.active { border-color: transparent; background: linear-gradient(105deg,#079d68,#08784f); color: #fff; }
+.pagination-button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Paid installment marker */
+.paid-installment { opacity: .7; font-style: italic; }
+.paid-installment td { color: rgba(255,255,255,.62); }
+.payment-item-radio { margin: 0; accent-color: var(--fl-gold); }
+.payment-item-radio + label { margin-left: 5px; cursor: pointer; }
+
+/* Alerts */
+#customAlertContainer {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    pointer-events: none;
+}
+.custom-alert {
+    box-sizing: border-box;
+    max-width: 90%;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: 1px solid rgba(248,223,138,.28);
+    border-radius: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0,25,17,.3);
+    opacity: .97;
+    pointer-events: auto;
+}
+.custom-alert-info { background: #176b87; }
+.custom-alert-success { background: #08784f; }
+.custom-alert-warning { background: #a86c12; }
+.custom-alert-error { background: #a8322a; }
+
+.hidden { display: none !important; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+
+/* Animations */
+@keyframes fl-logo-spin {
+    from { transform: perspective(500px) rotateY(0deg); }
+    to { transform: perspective(500px) rotateY(360deg); }
+}
+@keyframes fl-underline-load {
+    from { background-position: -60% 0, 0 0; }
+    to { background-position: 190% 0, 0 0; }
+}
+@keyframes fl-drift {
+    from { transform: translate3d(0,0,0) rotate(0deg); }
+    to { transform: translate3d(-18px,14px,0) rotate(9deg); }
 }
 
-.pagination-button:hover:not(:disabled) {
-    background-color: #f5f5f5; /* Lighter hover */
-    border-color: #d0d0d0;
-}
-
-.pagination-button.active {
-    background-color: #FCA311;
-    color: #14213D;
-    border-color: #FCA311;
-    font-weight: bold;
-}
-
-.pagination-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5; /* Slightly more opaque when disabled */
-    background-color: #f5f5f5;
-}
-
-/* Utility Classes */
-.hidden {
-    display: none;
-}
-
-/* Responsive Design */
+/* Responsive layout */
 @media (max-width: 768px) {
-    body {
-        flex-direction: column; /* Stack sidebar and content */
-    }
-
     .sidebar {
-        left: -270px;
-        width: 250px;
-        height: 100vh;
-        position: fixed;
-        transition: left 0.3s ease;
-        border-radius: 0;
+        width: min(280px,84vw);
+        transform: translateX(calc(-100% - 24px));
+        transition: transform 300ms ease;
     }
-
-    .sidebar.open {
-        left: 0;
+    .sidebar.open { transform: translateX(0); }
+    .menu-toggle { display: block; }
+    .container { margin-left: 0; padding: 74px 14px 32px; }
+    .form-section, .table-section, .card { padding: 18px 14px; }
+    .button-group { flex-direction: column; align-items: stretch; }
+    .button-group .action-button { width: 100%; }
+    .form-actions { flex-direction: column; }
+    .form-actions button { width: 100%; }
+    .search-bar { align-items: stretch; flex-direction: column; }
+    .search-bar input, .search-bar button { width: 100%; }
+}
+@media (max-width: 600px) {
+    .container { padding-right: 10px; padding-left: 10px; }
+    .payment-plan-section { padding: 14px 10px; }
+    .settlement-panel { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
+}
 
-    .menu-toggle {
-        display: block;
+
+/* Notification query form */
+#queryDuePaymentsForm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+#queryDuePaymentsForm .form-group {
+    flex: 1 1 220px;
+    margin: 0;
+}
+#queryDuePaymentsForm .form-actions {
+    flex: 1 1 100%;
+}
+.term-filter-group {
+    width: 100%;
+    max-width: 260px;
+    margin: 0 0 18px;
+}
+#termTypeFilter {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    border: 1px solid rgba(248,223,138,.3);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+#termTypeFilter:focus {
+    border-color: var(--fl-gold);
+    background: rgba(255,255,255,.16);
+    box-shadow: 0 0 0 4px rgba(233,184,63,.15);
+}
+#termTypeFilter option {
+    background: var(--fl-ivory);
+    color: var(--fl-ink);
+}
+
+/* Repayment summary cards */
+.repayments-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 16px 0 20px;
+}
+.summary-item {
+    box-sizing: border-box;
+    flex: 1 1 170px;
+    min-width: 150px;
+    padding: 16px 18px;
+    border: 1px solid rgba(248,223,138,.22);
+    border-radius: 15px;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.045));
+    box-shadow: 0 8px 20px rgba(0,25,17,.13);
+    text-align: center;
+}
+.summary-label {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(255,255,255,.7);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .055em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+.summary-value {
+    display: block;
+    color: var(--fl-gold-light);
+    font-size: clamp(17px, 1.7vw, 21px);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.summary-item.summary-grand-total {
+    border-color: rgba(248,223,138,.58);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(233,184,63,.24), transparent 70%),
+        linear-gradient(135deg, rgba(7,120,79,.8), rgba(2,55,40,.85));
+    box-shadow: 0 10px 24px rgba(0,35,24,.25), inset 0 0 0 1px rgba(248,223,138,.08);
+}
+.summary-grand-total .summary-label { color: var(--fl-gold-light); }
+.summary-grand-total .summary-value { color: #fff; }
+
+/* Due repayments table */
+#loanNotificationsTable {
+    width: 100%;
+    min-width: 680px;
+}
+#loanNotificationsTable th,
+#loanNotificationsTable td {
+    white-space: nowrap;
+}
+#loanNotificationsTable td:nth-child(2) {
+    min-width: 170px;
+}
+#loanNotificationsTable tbody tr.paid-installment td {
+    color: rgba(255,255,255,.68);
+}
+#loanNotificationsTable tbody tr.paid-installment {
+    opacity: .78;
+    font-style: italic;
+}
+#loanNotificationsTableContainer > .form-actions {
+    margin-top: 15px;
+}
+
+/* Keep the table horizontally scrollable on smaller screens. */
+.table-container {
+    max-width: 100%;
+    animation: fadeInUp .65s ease both;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Notification loading overlay and alerts */
+#customAlertContainer { z-index: 2000; }
+.custom-alert-info { background: #176b87; }
+.custom-alert-success { background: #08784f; }
+.custom-alert-warning { background: #a86c12; }
+.custom-alert-error { background: #a8322a; }
+
+@media (max-width: 768px) {
+    #queryDuePaymentsForm {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
     }
-
-    .container {
-        margin-left: 0; /* Remove sidebar offset */
-        padding: 20px 15px; /* Adjust padding */
-        padding-top: 70px; /* room for the fixed menu toggle button */
+    #queryDuePaymentsForm .form-group {
+        width: 100%;
+        flex-basis: auto;
+        margin-bottom: 14px;
     }
-
-    #notificationsManagement {
-        padding: 15px; /* Adjust padding */
+    #queryDuePaymentsForm .form-actions {
+        flex-basis: auto;
     }
-
-    .form-actions {
-        flex-direction: column; /* Stack buttons */
+    .term-filter-group {
+        max-width: 100%;
+    }
+    .repayments-summary {
         gap: 10px;
     }
-
-    .submit-button, .cancel-button {
-        width: 100%; /* Full width buttons */
-        padding: 10px 16px;
-        font-size: 0.95em;
+    .summary-item {
+        flex: 1 1 calc(50% - 10px);
+        min-width: 0;
+        padding: 13px 10px;
     }
-
-    /* Table now scrolls horizontally via .table-container instead of stacking into cards,
-       matching the pattern used on the other pages. */
-    #loanNotificationsTable {
-        font-size: 14px;
+    .summary-label { font-size: 10px; }
+    .summary-value { font-size: 17px; }
+    #loanNotificationsTable { font-size: 13px; }
+}
+@media (max-width: 420px) {
+    .summary-item {
+        flex-basis: 100%;
     }
-
-    .repayments-summary {
-        margin-top: 10px;
-    }
-
-    .term-filter-group {
-        margin-bottom: 15px;
-    }
+    .summary-value { font-size: 18px; }
 }

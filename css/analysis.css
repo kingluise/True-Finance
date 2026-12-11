@@ -1,170 +1,280 @@
-/* =====================================
-   GLOBAL STYLES
-===================================== */
+/* FirstLend Profit Analytics
+   Emerald, gold and ivory theme aligned with the approved Manage Customers design.
+   Existing IDs, classes, filter visibility rules and JavaScript hooks are preserved. */
 
-* {
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --fl-emerald: #08784f;
+    --fl-green: #079b70;
+    --fl-mint: #08b77c;
+    --fl-gold: #e9b83f;
+    --fl-gold-light: #f8df8a;
+    --fl-ink: #17221d;
+    --fl-ink-soft: #263b30;
+    --fl-glass: rgba(3, 69, 47, .5);
+    --fl-glass-border: rgba(248, 223, 138, .26);
+    --fl-text-soft: rgba(255,255,255,.72);
+    --fl-ivory: rgba(255,249,233,.97);
+    --fl-shadow: 0 18px 45px rgba(0,25,16,.22);
 }
 
-html,
-body {
+* { box-sizing: border-box; }
+
+html, body {
     width: 100%;
     max-width: 100%;
+    min-height: 100%;
     margin: 0;
     overflow-x: hidden;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(to right, #2c3e50, #27ae60);
-    color: #fff;
     min-height: 100vh;
+    padding: 14px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at 82% 8%, rgba(8,183,124,.22), transparent 28%),
+        radial-gradient(circle at 18% 88%, rgba(233,184,63,.12), transparent 30%),
+        linear-gradient(135deg, #063d2d 0%, #075b40 48%, #043c2c 100%);
+    background-attachment: fixed;
 }
 
-/* =====================================
-   SIDEBAR
-===================================== */
-
-.sidebar {
-    width: 250px;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 15px;
+body::before {
+    content: "";
     position: fixed;
-    left: 0;
-    top: 0;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23f8df8a' stroke-opacity='.32' stroke-width='1.2'%3E%3Cpath d='M130 18c62 0 112 50 112 112S192 242 130 242 18 192 18 130 68 18 130 18Z'/%3E%3Cpath d='M130 42c49 0 88 39 88 88s-39 88-88 88-88-39-88-88 39-88 88-88Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 260px 260px;
+}
+
+button, input, select { font: inherit; }
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+/* Page loading animation */
+@keyframes rollOut {
+    to { transform: translateY(-100vh) rotate(-15deg); opacity: 0; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.rolling-load {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: var(--fl-gold-light);
+    background: linear-gradient(135deg, #063d2d, #08784f);
+    animation: rollOut .6s ease-out forwards;
+    animation-delay: .8s;
+}
+
+.rolling-load p {
+    margin: 16px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.rolling-load-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(248,223,138,.2);
+    border-radius: 50%;
+    border-top-color: var(--fl-gold);
+    border-right-color: var(--fl-mint);
+    animation: spin 1s linear infinite;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    z-index: 1001;
+    top: 14px;
+    left: 14px;
+    bottom: 14px;
     display: flex;
     flex-direction: column;
-    z-index: 1001;
+    width: 244px;
+    padding: 22px 14px;
     overflow-y: auto;
-    transition: left 0.3s ease;
+    border: 1px solid var(--fl-glass-border);
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(4,85,59,.88), rgba(2,54,40,.94));
+    box-shadow: var(--fl-shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: transform .3s ease;
 }
 
 .logo-title {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 30px;
+    gap: 11px;
+    padding: 5px 4px 22px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid rgba(248,223,138,.22);
 }
 
 .logo {
-    width: 60px;
-    height: 60px;
-    margin-right: 15px;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    object-fit: contain;
+    border: 2px solid var(--fl-gold);
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 17px rgba(233,184,63,.28);
+    animation: fl-logo-spin 8s linear infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes fl-logo-spin {
+    from { transform: perspective(500px) rotateY(0deg); }
+    to { transform: perspective(500px) rotateY(360deg); }
 }
 
 .sidebar h2 {
-    font-size: 20px;
-    font-weight: bold;
-    text-align: center;
-    color: #27ae60;
+    margin: 0;
+    color: var(--fl-gold-light);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    white-space: nowrap;
 }
 
 .menu {
-    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     padding: 0;
     margin: 0;
+    list-style: none;
 }
 
-.menu li {
-    margin: 15px 0;
-}
+.menu li { margin: 0; padding: 0; }
 
 .menu a {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
+    min-height: 44px;
+    padding: 11px 12px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: rgba(255,255,255,.88);
+    font-size: 12.5px;
+    font-weight: 500;
     text-decoration: none;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 5px;
-    transition: background 0.3s ease;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
 }
 
-.menu a:hover,
-.menu li.active a {
-    background: #27ae60;
+.menu a:hover {
+    color: #fff;
+    border-color: rgba(248,223,138,.2);
+    background: rgba(8,183,124,.2);
+    transform: translateX(2px);
 }
 
-/* =====================================
-   MOBILE MENU BUTTON AND OVERLAY
-===================================== */
+.menu li.active a,
+.menu a.active {
+    color: #fff;
+    font-weight: 600;
+    border-color: rgba(248,223,138,.3);
+    background: linear-gradient(100deg, rgba(8,183,124,.38), rgba(8,120,79,.58));
+    box-shadow: inset 3px 0 0 var(--fl-gold);
+}
 
+/* Mobile navigation */
 .menu-toggle {
     display: none;
     position: fixed;
-    top: 12px;
-    left: 12px;
-    z-index: 1003;
+    top: 18px;
+    left: 18px;
+    z-index: 1100;
     width: 44px;
     height: 44px;
-    font-size: 22px;
-    line-height: 1;
-    background: rgba(0, 0, 0, 0.85);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
+    border: 1px solid rgba(248,223,138,.55);
+    border-radius: 12px;
+    color: var(--fl-gold-light);
+    background: #075b40;
+    box-shadow: 0 8px 22px rgba(0,0,0,.22);
     cursor: pointer;
+    font-size: 22px;
 }
 
-.sidebar-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-}
+.sidebar-overlay { display: none; }
 
-.sidebar-overlay.visible {
-    display: block;
-}
-
-/* =====================================
-   MAIN CONTENT
-===================================== */
-
+/* Main content and analytics panel */
 .container {
-    margin-left: 270px;
-    padding: 20px;
+    width: calc(100% - 280px);
+    max-width: 1600px;
     min-width: 0;
-    width: calc(100% - 270px);
+    margin: 0 0 0 280px;
+    padding: 10px 28px 40px 14px;
 }
 
 #profitAnalysis {
     width: 100%;
     max-width: 100%;
-    background: #fff;
-    color: #333;
-    border-radius: 10px;
-    padding: 25px;
-    margin: 20px auto;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     min-width: 0;
+    margin: 10px auto 20px;
+    padding: 27px;
+    overflow: hidden;
+    border: 1px solid var(--fl-glass-border);
+    border-radius: 20px;
+    color: rgba(255,255,255,.92);
+    background: linear-gradient(145deg, rgba(3,69,47,.76), rgba(2,53,39,.78));
+    box-shadow: var(--fl-shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 #profitAnalysis h1,
 #profitAnalysis h2,
 #profitAnalysis h3 {
-    color: #2c3e50;
+    color: var(--fl-gold-light);
 }
 
 #profitAnalysis h2 {
-    margin-top: 0;
+    position: relative;
+    display: inline-block;
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    font-size: clamp(21px, 2.2vw, 28px);
+    font-weight: 700;
 }
 
-/* =====================================
-   FILTER CONTROLS
-===================================== */
+#profitAnalysis h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 72px;
+    height: 3px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--fl-gold), var(--fl-mint));
+}
 
+/* Filter controls */
 #profitAnalysisControls {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 15px;
+    gap: 13px;
     margin-bottom: 20px;
 }
 
@@ -173,52 +283,67 @@ body {
     flex-wrap: wrap;
     align-items: flex-end;
     gap: 10px;
-    margin-top: 10px;
-    padding: 12px;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    background: #f8f9fa;
+    min-width: 0;
+    margin-top: 5px;
+    padding: 13px;
+    border: 1px solid rgba(248,223,138,.2);
+    border-radius: 12px;
+    background: rgba(255,255,255,.055);
 }
 
 #profitAnalysisControls label {
     display: block;
-    font-weight: bold;
-    color: #2c3e50;
     margin-bottom: 5px;
+    color: rgba(255,255,255,.88);
+    font-size: 11.5px;
+    font-weight: 600;
 }
 
 #profitAnalysisControls select,
 #profitAnalysisControls input[type="number"],
 #profitAnalysisControls input[type="date"] {
+    max-width: 100%;
     min-height: 40px;
     padding: 9px 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    background: #fff;
-    color: #333;
-    font-size: 14px;
-    max-width: 100%;
+    border: 1px solid rgba(233,184,63,.48);
+    border-radius: 8px;
+    outline: none;
+    color: var(--fl-ink);
+    background: var(--fl-ivory);
+    font-size: 12px;
 }
 
-#profitAnalysisControls button {
+#profitAnalysisControls select:focus,
+#profitAnalysisControls input:focus {
+    border-color: var(--fl-gold);
+    box-shadow: 0 0 0 3px rgba(233,184,63,.16);
+}
+
+#profitAnalysisControls button,
+#exportOptions button,
+#customMessageModal button {
     min-height: 40px;
-    padding: 10px 16px;
-    background: #27ae60;
+    padding: 10px 17px;
+    border: 1px solid rgba(248,223,138,.45);
+    border-radius: 9px;
     color: #fff;
-    border: none;
-    border-radius: 5px;
+    background: linear-gradient(110deg, var(--fl-emerald), var(--fl-green));
+    box-shadow: 0 5px 13px rgba(0,30,19,.16);
     cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    transition: background 0.3s ease;
+    font-size: 12px;
+    font-weight: 600;
+    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
 }
 
-#profitAnalysisControls button:hover {
-    background: #219150;
+#profitAnalysisControls button:hover,
+#exportOptions button:hover,
+#customMessageModal button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 17px rgba(0,30,19,.22);
 }
 
-/* Filter visibility */
-
+/* Keep JS-controlled filter visibility intact */
 #monthYearSelector,
 #quarterYearSelector,
 #yearOnlySelector,
@@ -229,66 +354,87 @@ body {
     flex-wrap: wrap;
 }
 
-/* =====================================
-   ANALYTICS TABLE
-===================================== */
-
+/* Analytics table */
 .table-container {
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
+    margin-top: 8px;
+    border: 1px solid var(--fl-glass-border);
+    border-radius: 14px;
+    background: rgba(3,45,33,.42);
+    box-shadow: 0 12px 26px rgba(0,25,16,.15);
     -webkit-overflow-scrolling: touch;
+    scrollbar-color: var(--fl-gold) rgba(3,45,33,.65);
+    scrollbar-width: thin;
+}
+
+.table-container::-webkit-scrollbar { height: 9px; }
+.table-container::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background: rgba(3,45,33,.65);
+}
+.table-container::-webkit-scrollbar-thumb {
+    border: 2px solid rgba(3,45,33,.65);
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--fl-gold), var(--fl-gold-light));
 }
 
 #profitAnalysisTable {
     width: 100%;
     min-width: 1000px;
-    border-collapse: collapse;
-    margin-top: 15px;
-    background: #fff;
-    color: #333;
-    font-size: 12px;
+    margin-top: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: rgba(255,255,255,.9);
+    background: transparent;
+    font-size: 11px;
     table-layout: auto;
 }
 
 #profitAnalysisTable th,
 #profitAnalysisTable td {
-    border: 1px solid #e0e0e0;
-    padding: 10px 8px;
+    padding: 12px 10px;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.075);
     text-align: left;
     vertical-align: middle;
 }
 
 #profitAnalysisTable th {
-    background: #27ae60;
-    color: #fff;
-    font-weight: bold;
+    color: #fff9e9;
+    background: linear-gradient(100deg, #08784f, #079b70);
     font-size: 10px;
-    line-height: 1.4;
+    font-weight: 700;
+    line-height: 1.45;
     text-transform: uppercase;
+    white-space: normal;
 }
 
+#profitAnalysisTable th:first-child { border-top-left-radius: 12px; }
+#profitAnalysisTable th:last-child { border-top-right-radius: 12px; }
+
 #profitAnalysisTable td {
+    color: rgba(255,255,255,.88);
     font-size: 11px;
 }
 
-#profitAnalysisTable tbody tr:nth-child(even) {
-    background: #f5f5f5;
-}
-
-#profitAnalysisTable tbody tr:hover {
-    background: #e8f5ec;
-}
+#profitAnalysisTable tbody tr { background: rgba(255,255,255,.025); }
+#profitAnalysisTable tbody tr:nth-child(even) { background: rgba(8,183,124,.065); }
+#profitAnalysisTable tbody tr:hover { background: rgba(233,184,63,.11); }
+#profitAnalysisTable tbody tr:last-child td { border-bottom: 0; }
 
 .analytics-total-row {
-    background: #e8f5ec !important;
-    font-weight: bold;
+    background: rgba(233,184,63,.16) !important;
+    font-weight: 700;
 }
 
-/* =====================================
-   EXPORT BUTTONS
-===================================== */
+.analytics-total-row td {
+    color: var(--fl-gold-light) !important;
+    border-top: 1px solid rgba(233,184,63,.38) !important;
+}
 
+/* Export actions */
 #exportOptions {
     display: flex;
     align-items: center;
@@ -298,49 +444,33 @@ body {
 }
 
 #exportOptions label {
-    color: #2c3e50;
-    font-weight: bold;
+    color: var(--fl-gold-light);
+    font-size: 12px;
+    font-weight: 700;
 }
 
-#exportOptions button {
-    min-height: 40px;
-    padding: 10px 18px;
-    background: #27ae60;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s ease;
-}
+#exportOptions button { min-width: 88px; }
 
-#exportOptions button:hover {
-    background: #219150;
-}
-
-/* =====================================
-   DETAILED ANALYSIS BUTTON
-===================================== */
-
+/* Detailed analysis action, retained for pages/scripts that use it */
 .btn-detailed-analysis {
     display: inline-block;
     padding: 11px 18px;
-    background: #27ae60;
+    border: 1px solid rgba(248,223,138,.45);
+    border-radius: 9px;
     color: #fff;
-    border-radius: 5px;
+    background: linear-gradient(110deg, var(--fl-emerald), var(--fl-green));
     text-decoration: none;
-    font-weight: bold;
+    font-size: 12px;
+    font-weight: 600;
+    transition: transform .2s ease, filter .2s ease;
 }
 
 .btn-detailed-analysis:hover {
-    background: #219150;
+    filter: brightness(1.1);
+    transform: translateY(-1px);
 }
 
-/* =====================================
-   CUSTOM ALERTS
-===================================== */
-
+/* Custom alerts */
 #customAlertContainer {
     position: fixed;
     top: 15px;
@@ -350,139 +480,171 @@ body {
 }
 
 .custom-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 14px 16px;
     margin-bottom: 10px;
-    border-radius: 6px;
+    border: 1px solid rgba(248,223,138,.32);
+    border-left: 4px solid var(--fl-mint);
+    border-radius: 10px;
     color: #fff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    background: rgba(3,69,47,.96);
+    box-shadow: 0 8px 22px rgba(0,0,0,.2);
+    font-size: 12px;
 }
 
-.custom-alert-error {
-    background: #c0392b;
-}
-
-.custom-alert-success {
-    background: #27ae60;
-}
-
-.custom-alert-info {
-    background: #2980b9;
-}
+.custom-alert-error { border-left-color: #e9b83f; }
+.custom-alert-success { border-left-color: #08b77c; }
+.custom-alert-info { border-left-color: #f8df8a; }
 
 .custom-alert .close-btn {
+    flex: 0 0 auto;
+    border: 0;
+    color: var(--fl-gold-light);
+    background: transparent;
     cursor: pointer;
     font-size: 20px;
 }
 
 .custom-alert.fade-out {
     opacity: 0;
-    transition: opacity 0.5s ease;
+    transition: opacity .5s ease;
 }
 
-/* =====================================
-   LOADING AND MODAL
-===================================== */
+/* Loading indicator and message modal */
+#loadingIndicator {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1002;
+    width: min(360px, calc(100% - 30px));
+    padding: 22px 25px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(248,223,138,.35);
+    border-radius: 14px;
+    color: #fff;
+    background: rgba(3,54,39,.96);
+    box-shadow: var(--fl-shadow);
+    font-size: 14px;
+    text-align: center;
+}
+
+#loadingIndicator .spinner {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 10px;
+    border: 4px solid rgba(248,223,138,.2);
+    border-top: 4px solid var(--fl-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
 
 #customMessageModal {
     display: none;
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-    background: #fff;
-    color: #333;
-    padding: 20px;
-    border: 1px solid #ccc;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     z-index: 1002;
     width: min(420px, calc(100% - 30px));
     max-width: calc(100% - 30px);
+    padding: 24px;
     overflow-wrap: anywhere;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--fl-gold);
+    border-radius: 16px;
+    color: var(--fl-ink);
+    background: var(--fl-ivory);
+    box-shadow: 0 20px 55px rgba(0,0,0,.3);
 }
 
-/* =====================================
-   TABLET
-===================================== */
+#customMessageModal h3 {
+    margin: 0 0 12px;
+    color: var(--fl-emerald);
+}
 
+#customMessageModal p {
+    color: var(--fl-ink-soft);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Tablet */
 @media (max-width: 1024px) {
-    .container {
-        padding: 15px;
-    }
-
-    #profitAnalysis {
-        padding: 20px;
-    }
-
-    #profitAnalysisControls {
-        gap: 10px;
-    }
+    .container { padding-right: 18px; }
+    #profitAnalysis { padding: 22px; }
+    #profitAnalysisControls { gap: 10px; }
 }
 
-/* =====================================
-   MOBILE
-===================================== */
-
+/* Mobile */
 @media (max-width: 768px) {
     body {
         display: block;
         min-height: 100vh;
+        padding: 0;
     }
 
     .sidebar {
-        position: fixed;
         top: 0;
-        left: -270px;
-        width: 250px;
+        left: 0;
+        bottom: 0;
+        width: min(280px, 86vw);
         height: 100vh;
         height: 100dvh;
         max-height: 100vh;
-        padding: 15px;
+        padding: 76px 14px 22px;
         overflow-y: auto;
         overflow-x: hidden;
-        z-index: 1001;
-        transition: left 0.3s ease;
+        border-radius: 0 20px 20px 0;
+        transform: translateX(-105%);
+        z-index: 1200;
     }
 
-    .sidebar.open {
-        left: 0;
-    }
+    .sidebar.open { transform: translateX(0); }
 
-    .menu-toggle {
+    .menu-toggle { display: block; }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1150;
         display: block;
+        visibility: hidden;
+        opacity: 0;
+        background: rgba(0,20,13,.62);
+        transition: opacity .25s ease, visibility .25s ease;
     }
 
-    .logo-title {
-        margin-bottom: 30px;
+    .sidebar-overlay.visible {
+        visibility: visible;
+        opacity: 1;
     }
 
-    .menu {
-        display: block;
-    }
-
-    .menu li {
-        margin: 15px 0;
-    }
-
-    .menu a {
-        padding: 10px 15px;
-        font-size: 14px;
-    }
+    .logo-title { margin-bottom: 17px; }
+    .menu { display: flex; }
+    .menu li { margin: 0; }
+    .menu a { padding: 11px 12px; font-size: 12.5px; }
 
     .container {
         width: 100%;
         margin-left: 0;
-        padding: 70px 15px 20px;
+        padding: 72px 15px 24px;
     }
 
     #profitAnalysis {
         width: 100%;
         max-width: 100%;
         margin: 10px auto 20px;
-        padding: 15px;
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    #profitAnalysis h2 {
+        display: inline-block;
+        margin-bottom: 20px;
+        font-size: 22px;
     }
 
     #profitAnalysisControls {
@@ -496,11 +658,11 @@ body {
         min-width: 0;
         flex-direction: column;
         align-items: stretch;
+        gap: 8px;
+        padding: 12px;
     }
 
-    #profitAnalysisControls label {
-        width: 100%;
-    }
+    #profitAnalysisControls label { width: 100%; }
 
     #profitAnalysisControls select,
     #profitAnalysisControls input[type="number"],
@@ -515,13 +677,9 @@ body {
         align-items: stretch;
     }
 
-    #exportOptions button {
-        width: 100%;
-    }
+    #exportOptions button { width: 100%; }
 
-    #detailedAnalysisBtnContainer {
-        text-align: left !important;
-    }
+    #detailedAnalysisBtnContainer { text-align: left !important; }
 
     .btn-detailed-analysis {
         display: block;
@@ -538,39 +696,37 @@ body {
 
     #profitAnalysisTable th,
     #profitAnalysisTable td {
-        white-space: nowrap;
         padding: 9px;
+        white-space: nowrap;
     }
 
-    #loadingIndicator {
-        max-width: calc(100% - 30px);
-    }
+    #loadingIndicator { max-width: calc(100% - 30px); }
 }
 
-/* =====================================
-   SMALL MOBILE PHONES
-===================================== */
-
+/* Small mobile phones */
 @media (max-width: 480px) {
-    .container {
-        padding: 68px 10px 15px;
-    }
+    .container { padding: 68px 10px 15px; }
 
     #profitAnalysis {
-        padding: 12px;
-        border-radius: 8px;
+        padding: 13px;
+        border-radius: 13px;
     }
 
-    #profitAnalysis h2 {
-        font-size: 20px;
-    }
+    #profitAnalysis h2 { font-size: 20px; }
 
-    #profitAnalysisControls > div {
-        padding: 10px;
-    }
+    #profitAnalysisControls > div { padding: 10px; }
 
     #profitAnalysisTable {
         width: 1050px;
         min-width: 1050px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
 }
